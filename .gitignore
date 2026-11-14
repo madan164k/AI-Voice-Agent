@@ -1,0 +1,131 @@
+# ==========================================
+# Secrets & Environment Variables
+# ==========================================
+.env
+.env.*
+*.env
+!.env.example
+.credentials/
+secrets/
+*.pem
+*.key
+*.cert
+
+# ==========================================
+# Virtual Environments & Package Managers
+# ==========================================
+myvenv/
+venv/
+.venv/
+env/
+ENV/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ==========================================
+# AI Models, Weights & Large Artifacts
+# ==========================================
+models/
+*.onnx
+*.onnx.json
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+
+# ==========================================
+# Audio & Media Dumps (Recordings & TTS)
+# ==========================================
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.webm
+*.flac
+
+# ==========================================
+# Vector Database & Local Data Storage
+# ==========================================
+data/
+.qdrant/
+*.qdrant
+*.db
+*.sqlite3
+/tmp/
+/temp/
+/tmp_docs/
+/downloads/
+
+# PDF/Docs (Uncomment if you want to exclude original PDFs)
+# docs/*.pdf
+
+# ==========================================
+# Evaluation & Testing Caches
+# ==========================================
+.deepeval/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# ==========================================
+# Python Bytecode & Runtime Cache
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+
+# ==========================================
+# Logs
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# Frontend & Node.js
+# ==========================================
+node_modules/
+.npm/
+
+# ==========================================
+# IDE & Code Editors
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ==========================================
+# Operating System Files
+# ==========================================
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.bak

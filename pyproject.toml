@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-qa-voice-agent"
+version = "1.1.0"
+description = "Voice-enabled technical QA assistant for Model Context Protocol (MCP)"
+requires-python = ">=3.12"
+
+dependencies = [
+    # LiveKit & Voice
+    "livekit-agents>=1.0",
+    "livekit-plugins-langchain",
+    "livekit-plugins-silero",
+
+    # Local Audio (STT & TTS)
+    "faster-whisper>=1.0.0",
+    "piper-tts>=1.2.0",
+
+    # LangChain & LLM
+    "langchain",
+    "langchain-google-genai",
+
+    # Vector DB & Embeddings
+    "qdrant-client>=1.10.0",
+    "fastembed>=0.4.0",
+
+    # PDF Processing
+    "pypdf>=5.0.0",
+
+    # Configuration & Web Server
+    "python-dotenv",
+    "pydantic-settings",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "python-multipart>=0.0.9",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_agent", "voice_agent", "server", "security"]

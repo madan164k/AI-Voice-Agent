@@ -1,0 +1,60 @@
+[
+  {
+    "id": "g001",
+    "query": "What are the three primitives that every MCP server offers?",
+    "ideal_answer": "Every MCP server offers three types of primitives: Tools, Resources and Prompts. Primitives are the capabilities a server provides to the Host and they define what the server can do. Tools are actions the AI can ask the server to perform, Resources are structured data sources the AI can read, and Prompts are predefined templates that shape the AI's behavior.",
+    "source": "Section 4: MCP Primitives",
+    "relevant_pages": [66],
+    "relevant_context": [
+      "Every MCP Server offers three types of primitives:",
+      "Primitives are the offerings or capabilities that a Server provides to the Host."
+    ]
+  },
+  {
+    "id": "g002",
+    "query": "Tools aur Resources me kya difference hota hai?",
+    "ideal_answer": "Tools dynamic aur action-oriented hote hain: wo operations perform karte hain aur unke results current state ke hisaab se change hote hain (e.g. count commits, create issue). Resources static aur read-only hote hain: wo structured data dete hain jo frequently change nahi hota (e.g. README file, database schema). Tools ko 'tools/call' se invoke kiya jata hai, jabki Resources ko 'resources/read' se URI ke through read kiya jata hai.",
+    "source": "Section 4.1-4.2: Tools vs Resources",
+    "relevant_pages": [67, 68, 71],
+    "relevant_context": [
+      "Dynamic: Results change based on current state",
+      "Static: Content doesn't change frequently",
+      "Read-only: Data is fetched, not modified"
+    ]
+  },
+  {
+    "id": "g003",
+    "query": "How does STDIO transport work between the Host and a local MCP server?",
+    "ideal_answer": "With STDIO transport, the Host launches the Server as a subprocess on the same machine. This creates a parent-child relationship that gives the Host control over the Server's STDIO. The Host writes JSON-RPC messages to the Server's stdin, and the Server reads them, processes them, and writes its JSON-RPC responses to its stdout.",
+    "source": "Section 7: MCP Transport Layer (STDIO)",
+    "relevant_pages": [81],
+    "relevant_context": [
+      "The Host launches the Server as a subprocess on the same machine",
+      "Host writes JSON-RPC messages to Server's stdin",
+      "Server reads, processes, and writes responses to its stdout"
+    ]
+  },
+  {
+    "id": "g004",
+    "query": "What is the N x M integration problem and how does MCP solve it?",
+    "ideal_answer": "The N x M problem is the growth in the number of integrations needed when N AI chatbots must each connect to M services using function calling. With 3 chatbots and 5 services you need 3 x 5 = 15 unique integrations, and it scales badly (5 x 10 = 50, 10 x 20 = 200). MCP standardizes the communication so the entangled N x M mesh becomes a manageable M + N hub-and-spoke architecture (8 connections in the 3 chatbots / 5 services example).",
+    "source": "Section 9.1: Problems with Tools",
+    "relevant_pages": [44, 45],
+    "relevant_context": [
+      "Integrations = 3x5 = 15 unique integrations",
+      "transforming a chaotic N x M mesh into a manageable M + N hub-and-spoke architecture"
+    ]
+  },
+  {
+    "id": "g005",
+    "query": "How does the client shut down a session with a local STDIO server?",
+    "ideal_answer": "MCP defines no special JSON-RPC shutdown message; the transport layer handles termination, and it is typically the Client that initiates it. For STDIO, the Client first closes stdin to the server, then waits for the server to exit gracefully. If it does not exit, the Client sends SIGTERM (a polite shutdown request), and if that still fails it sends SIGKILL (forced immediate termination).",
+    "source": "Section: Shutdown Phase (MCP Life Cycle)",
+    "relevant_pages": [109],
+    "relevant_context": [
+      "No special JSON-RPC shutdown message is defined",
+      "Transport layer handles termination",
+      "Client closes stdin to server"
+    ]
+  }
+]

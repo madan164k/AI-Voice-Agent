@@ -1,0 +1,111 @@
+[
+  {
+    "id": "f001",
+    "query": "what does the host do in mcp and what are some examples of hosts?",
+    "ideal_context": [
+      "2.1 Simplest Version: Host and Server At its core, MCP architecture consists of two main entities: _ [□ Host (AI Chatbot) User Side A User > Host Application ♦ LLMXnOpenAI/Anthropic/Gemini Server Side Server\\nGitHub/Slack/Drive < > Host Definition Host is the AI chatbot application that the user interacts with. It serves as the interface between the user and the underlying LLM, and manages connections to external servers. Examples of Hosts: Claude Desktop Cursor IDE Custom-built AI chatbots (using LangChain, LangGraph, etc.) Key Responsibilities: 1. Receive user prompts 2. Forward prompts to the LLM 3. Manage connections to MCP servers 4. Return responses to the user Server Definition"
+    ],
+    "source_pages": [
+      60
+    ]
+  },
+  {
+    "id": "f002",
+    "query": "what are prompts in mcp and why are they useful?",
+    "ideal_context": [
+      "Tools vs Resources Comparison Aspect Tools Resources Nature Dynamic Static Purpose Perform actions Provide data Results Change over time Remain constant Examples Count commits, Create issue README file, Schema 4.3 Prompts Prompts are predefined prompt templates or instructions that the server offers to help shape the AI's behavior and responses. Purpose: Guide the AI on how to use the server effectively Provide structured formats for specific tasks Improve the quality and consistency of AI outputs Example: Issue Report Prompt Without Prompt Primitive: Title: Login bug Body: The login button doesn't work. This is too vague! With Prompt Primitive: The server provides a prompt template:"
+    ],
+    "source_pages": [
+      68
+    ]
+  },
+  {
+    "id": "f003",
+    "query": "how does the client find out what tools, prompts and resources a server offers after initialization?",
+    "ideal_context": [
+      "Stage 2: Operation Phase Definition: During the Operation Phase, the Client and Server exchange messages according to the negotiated capabilities. Operation Phase Rules 1. Respect the negotiated protocol version 2. Only use capabilities that were successfully negotiated cP Operation Phase Capability Discovery Learn what's available 1 Execute operations A Results < Capability Discovery After initialization, the Client automatically discovers the exact items available under each capability.",
+      "Capability Discovery (Automatic) par [Parallel Requests] tools/list prompts/list > resources/list Tools: [readFile, writeFile, editFile, ...] Prompts: [] or Error (if not supported) Resources: [] or Error (if not supported)"
+    ],
+    "source_pages": [
+      105,
+      106
+    ]
+  },
+  {
+    "id": "f004",
+    "query": "what capabilities can an mcp server offer and what is each one used for?",
+    "ideal_context": [
+      "Fetch all repositories Missing API key! Request: Please provide API key Here's the API key: xxx Here are your repositories A Client GitHub Server < Server Capabilities Capability Description Use Case Functions the client can create_file() , search_code() , tools execute list_repos() Static data/documents to README files, config files, resources fetch documentation Templates that guide tool prompts Pre-defined prompts for common tasks usage Send log statements to logging Progress updates for long-running tasks"
+    ],
+    "source_pages": [
+      101
+    ]
+  },
+  {
+    "id": "f005",
+    "query": "what do the listchanged and subscribe sub-capabilities do?",
+    "ideal_context": [
+      "Sub-Capabilities Sub-capabilities provide additional features within main capabilities: Sub- Description Applies To Capability tools, resources, listChanged Notify when list of items changes prompts Subscribe to changes in specific subscribe resources resources listChanged Sub-Capability When enabled, the server notifies the client when new tools/resources are added or removed during a session.",
+      "Client Server Initial: Server has 5 tools Connect tools: [tooll, tool2, tool3, tool4, tool5] Admin adds new tool Notification: listChanged tools: [tooll, tool2, tool3, tool4, tool5, tool6] Client Server < subscribe Sub-Capability Allows clients to subscribe to specific resources and receive notifications when they change."
+    ],
+    "source_pages": [
+      102,
+      103
+    ]
+  },
+  {
+    "id": "f006",
+    "query": "how does the sampling capability work, with an example?",
+    "ideal_context": [
+      "The sampling capability enables the Server to leverage the Client's AI for tasks. cP Server Client (with AI) Server needs to summarize 1000 documents Request: Summarize these documents Client uses its AI Returns: Document summaries Server Client (with < Example Use Case: User asks: \"Summarize all documents on the server\" Server has 1000 documents to summarize Instead of implementing its own AI, server asks the Client's AI to do it 3. Elicitation Capability The elicitation capability allows the Server to request missing information."
+    ],
+    "source_pages": [
+      100
+    ]
+  },
+  {
+    "id": "f007",
+    "query": "what do the common mcp error codes mean?",
+    "ideal_context": [
+      "Error Handling Definition: Error handling in MCP signals that something went wrong with a request. MCP inherits JSON-RPC's standard error object format. Error Object Structure",
+      "Field Type Description code Integer Categorizes the error type message String Human-readable explanation data Object (optional) Extra debugging information Common Error Codes Error Name Meaning Example Code Method not Called a non-existent Host calls prompts/list but -32601 found method server doesn't support prompts Invalid Wrong or missing Tool expects {\"path\": -32602 params parameters but receives {\"file\": Invalid Malformed JSON- Missing required fields like -32600 Request RPC structure jsonrpc or method JSON could not be -32700 Parse error Request body is not valid JSON parsed Server- Custom Authentication failure, rate limit -32000+ defined implementation exceeded, quota errors errors errors Timeout Definition: Timeout ensures requests don't hang forever by setting a maximum wait time."
+    ],
+    "source_pages": [
+      112,
+      113
+    ]
+  },
+  {
+    "id": "f008",
+    "query": "what are pings used for in mcp?",
+    "ideal_context": [
+      "Party A Party B ping (id: 42) result: {} (id: 42) Q Connection is alive! Party A Party B < > When to Use Pings Scenario Description Before full Check if other side is up before completing handshake initialization During long Keep connection alive during long-running tasks operations OS/proxy may close idle connections; pings keep them Prevent silent drops active"
+    ],
+    "source_pages": [
+      112
+    ]
+  },
+  {
+    "id": "f009",
+    "query": "local aur remote mcp server me speed, users aur cost ka kya difference hai?",
+    "ideal_context": [
+      "2.3 Advantages and Disadvantages Aspect Local MCP Server Remote MCP Server Q Fast (no network ! Slower (network Speed latency) communication) Multi-Client X Single user only Q Multiple simultaneous clients Support I k Limited to local Compute Power Q Powerful cloud servers machine Accessibility X Only on local machine Q Accessible from anywhere Setup Complexity Q Simple i More complex Q Free (uses local Cost I May require hosting costs resources) Enterprise Use X Not suitable Q Ideal for enterprises"
+    ],
+    "source_pages": [
+      181
+    ]
+  },
+  {
+    "id": "f010",
+    "query": "how can free plan claude desktop users connect to a remote mcp server, and what is the downside?",
+    "ideal_context": [
+      "8.1 The Proxy Server Solution Claude Desktop's free plan doesn't include the \"Add Custom Connector\" feature. However, there's a workaround using a Proxy Server. The Concept cP Claude Desktop Local Proxy Server Remote MCP Server ■STDIO—► HTTP- (Free Plan) (Your Machine) (Cloud) < > How it works: 1. Create a Local Proxy MCP Server that uses STDIO (which free plan supports) 2. The proxy server connects to your Remote MCP Server via HTTP CampusX 3. Claude Desktop connects to the proxy (local connection) 4. The proxy relays all requests to the remote server",
+      "Note: Using a proxy adds slight latency since communication goes through an extra hop. However, it enables free plan users to access remote MCP servers."
+    ],
+    "source_pages": [
+      198,
+      199,
+      201
+    ]
+  }
+]

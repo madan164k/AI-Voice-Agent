@@ -1,0 +1,243 @@
+[
+  {
+    "id": "gen001",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "query": "What are the three steps of the MCP initialization handshake?",
+    "context": [
+      "initialize (protocol version, capabilities, client info)",
+      "Response (protocol version, capabilities, server info)",
+      "After successful handshake, the Client sends an initialized notification:",
+      "This is a notification (no id field)",
+      "No response is expected from the server",
+      "Normal operations can now begin"
+    ],
+    "ideal_answer": "Initialization is a three-step handshake. First, the client sends an initialize request with its protocol version, capabilities and client info. Second, the server responds with its own protocol version, capabilities and server info. Third, the client sends an initialized notification, which has no id and expects no response from the server; after that, normal operations can begin.",
+    "must_cover": [
+      "client sends initialize request with protocol version, capabilities, client info",
+      "server responds with its version, capabilities, server info",
+      "client then sends an initialized notification with no id and no response expected",
+      "normal operations begin afterwards"
+    ],
+    "must_not_say": [],
+    "source": "Section: MCP Life Cycle - Initialization",
+    "source_pages": [
+      93,
+      95
+    ]
+  },
+  {
+    "id": "gen002",
+    "category": "answerable_noisy_context",
+    "expected_behavior": "answer",
+    "query": "What rules apply to who can send requests during MCP initialization, and why do they exist?",
+    "context": [
+      "Rule Party Restriction Exceptions Rule Cannot send requests before server responds Client ping only 1 to initialize Rule Cannot send requests before receiving ping and Server 2 initialized notification logging",
+      "Ensures proper handshake completion",
+      "Prevents system crashes from premature communication",
+      "Guarantees both parties are ready before normal operations"
+    ],
+    "ideal_answer": "The client cannot send requests, other than pings, until the server has responded to the initialize request. The server cannot send requests, other than pings and logging, until it has received the initialized notification. These rules ensure the handshake completes properly, prevent crashes from premature communication, and guarantee both sides are ready before normal operations start.",
+    "must_cover": [
+      "client: no requests except ping before server responds to initialize",
+      "server: no requests except ping and logging before receiving initialized notification",
+      "reasons: proper handshake, prevent crashes, both parties ready"
+    ],
+    "must_not_say": [],
+    "source": "Section: Important Rules During Initialization",
+    "source_pages": [
+      96
+    ]
+  },
+  {
+    "id": "gen003",
+    "category": "multi_chunk",
+    "expected_behavior": "answer",
+    "query": "Why does the host need an MCP client instead of talking to the server directly?",
+    "context": [
+      "In reality, the Host never communicates directly with the Server. Instead, communication happens through an intermediary called the Client.",
+      "MCP Client is the entity within the Host that handles all low-level communication with MCP Servers. It translates high-level requests from the Host into MCP-compatible requests and vice versa.",
+      "1. Language Translation: The Client speaks the same MCP language that servers understand 2. Protocol Handling: Manages the technical details of MCP communication 3. Request/Response Conversion: Converts high-level requests to structured MCP format"
+    ],
+    "ideal_answer": "In MCP the host never talks to the server directly; communication goes through an MCP client inside the host. The client handles the low-level communication: it speaks the MCP language that servers understand, manages the protocol details, and converts the host's high-level requests into structured MCP requests, and responses back again.",
+    "must_cover": [
+      "host never communicates directly with server",
+      "client is an intermediary inside the host",
+      "language translation",
+      "protocol handling",
+      "request/response conversion"
+    ],
+    "must_not_say": [],
+    "source": "Section 2.2: Adding the Client Layer",
+    "source_pages": [
+      61,
+      62
+    ]
+  },
+  {
+    "id": "gen004",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "query": "What is SSE and why do remote MCP servers need it?",
+    "context": [
+      "SSE (Server-Sent Events) is an HTTP extension that enables the server to send multiple messages to the client over a single open connection.",
+      "Why SSE is Needed: AI tasks often take time to complete Users expect real-time updates",
+      "Streaming responses provide better UX",
+      "Messages One response per request Multiple messages per connection Connection Closes after response Stays open for streaming"
+    ],
+    "ideal_answer": "SSE, or Server-Sent Events, is an HTTP extension that lets a server send multiple messages to the client over a single open connection. Remote MCP servers use it because AI tasks often take time and users expect real-time updates, so streaming responses give a better experience than regular HTTP, which sends one response per request and then closes the connection.",
+    "must_cover": [
+      "SSE = HTTP extension for multiple server messages over one open connection",
+      "AI tasks take time / users expect real-time updates",
+      "streaming gives better UX",
+      "regular HTTP: one response then closes"
+    ],
+    "must_not_say": [],
+    "source": "Section 7.3: HTTP + SSE Transport",
+    "source_pages": [
+      83,
+      84
+    ]
+  },
+  {
+    "id": "gen005",
+    "category": "answerable_numeric",
+    "expected_behavior": "answer",
+    "query": "If I have 10 chatbots and 20 services, how many integrations do I need with and without MCP?",
+    "context": [
+      "Before MCP (N x M Problem): Total Integrations = N x M After MCP (M + N Solution): Total Integrations = M + N",
+      "Where: Each of M servers builds one MCP server Each of N clients becomes MCP-compatible once",
+      "Scenario Before (N x M) After (M + N) Savings 3 chatbots, 5 services 15 8 47% 5 chatbots, 10 services 50 15 70% 10 chatbots, 20 services 200 30 85%"
+    ],
+    "ideal_answer": "Without MCP you would need N x M = 10 x 20 = 200 integrations. With MCP it is M + N = 30, because each client becomes MCP-compatible once and each service builds one MCP server. That is about 85% fewer integrations.",
+    "must_cover": [
+      "200 integrations without MCP",
+      "30 integrations with MCP",
+      "about 85% savings"
+    ],
+    "must_not_say": [
+      "any number other than 200, 30 and 85% for this scenario"
+    ],
+    "source": "Section 11.1: Reduced Integration Complexity",
+    "source_pages": [
+      52,
+      53
+    ]
+  },
+  {
+    "id": "gen006",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "query": "Why should a production MCP server use async instead of synchronous code?",
+    "context": [
+      "When a server runs synchronously (blocking), each request must complete before the next one can start:",
+      "User 2 & 3 must WAIT",
+      "With async/await, multiple requests can be processed concurrently:"
+    ],
+    "ideal_answer": "A synchronous server is blocking: each request must finish before the next one can start, so while one user's request is being processed, the other users must wait. With async/await the server can process multiple requests concurrently, which is why it matters when several users share the server.",
+    "must_cover": [
+      "sync = blocking, each request must complete before next",
+      "other users must wait",
+      "async/await handles multiple requests concurrently"
+    ],
+    "must_not_say": [],
+    "source": "Section 7: Solving Blocking and Concurrency Issues",
+    "source_pages": [
+      194,
+      195
+    ]
+  },
+  {
+    "id": "gen007",
+    "category": "answerable_hinglish",
+    "expected_behavior": "answer",
+    "query": "Expense tracker me categories ke liye JSON resource kyun banaya gaya?",
+    "context": [
+      "When users add expenses, Claude infers the category automatically. This can lead to inconsistencies:",
+      "\"Udemy course purchase\" Education, education, Learning, Online Course \"Cab to airport\" Transport, Transportation, Travel, Cab",
+      "This causes analysis problems later!",
+      "Provide expense categories as a resource.",
+      "Categories are read fresh each time to allow runtime updates."
+    ],
+    "ideal_answer": "Jab user expense add karta hai to Claude category khud infer karta hai, jisse inconsistency ho jati hai. For example 'Udemy course purchase' ko Education, education, Learning ya Online Course kuch bhi bol sakta hai, aur 'Cab to airport' ko Transport, Transportation, Travel ya Cab. Isse baad me analysis me problem aati hai, isliye predefined categories ki JSON file ko resource bana diya gaya. Wo har baar fresh read hoti hai, taaki runtime pe update ho sake.",
+    "must_cover": [
+      "Claude infers categories automatically -> inconsistent labels",
+      "examples: Udemy course purchase, Cab to airport",
+      "causes analysis problems later",
+      "JSON resource gives predefined categories, read fresh each time"
+    ],
+    "must_not_say": [],
+    "source": "Section 8: Using Resources for Category Management",
+    "source_pages": [
+      166,
+      174
+    ]
+  },
+  {
+    "id": "gen008",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "query": "My MCP server fails to start with 'Command not found'. What should I try?",
+    "context": [
+      "Issue 2: Server Won't Start Error: Command not found or No such file Solution: # Use absolute paths for commands",
+      "\"command\": \"/full/path/to/uv\", # Not just \"uv\""
+    ],
+    "ideal_answer": "That is the 'Server Won't Start' issue. Use an absolute path for the command instead of a bare name, for example set command to the full path to uv, like /full/path/to/uv, rather than just uv.",
+    "must_cover": [
+      "use absolute path for the command",
+      "example: full path to uv instead of just uv"
+    ],
+    "must_not_say": [],
+    "source": "Section 13: Troubleshooting (Issue 2)",
+    "source_pages": [
+      243
+    ]
+  },
+  {
+    "id": "gen009",
+    "category": "multi_chunk",
+    "expected_behavior": "answer",
+    "query": "How do local and remote MCP servers differ?",
+    "context": [
+      "A Local MCP Server is an MCP server that runs on the same machine where the MCP Host and Client are running. Communication happens entirely within the local system using Standard Input/Output (STDIO) transport.",
+      "Think of a local MCP server like a calculator app on your computer. It's installed on your machine, runs on your machine, and you're the only one who can use it directly.",
+      "A Remote MCP Server is an MCP server that runs on a different machine over the internet or network. Communication happens over HTTP/HTTPS protocols, allowing multiple clients from anywhere in the world to connect.",
+      "Think of a remote MCP server like a website or cloud service. It runs on a server somewhere on the internet, and anyone with the URL can access it from their own computer."
+    ],
+    "ideal_answer": "A local MCP server runs on the same machine as the host and client and communicates over STDIO, so only you can use it directly, like a calculator app installed on your computer. A remote MCP server runs on a different machine over the internet or a network and communicates over HTTP/HTTPS, so multiple clients from anywhere can connect to it, like a website or cloud service.",
+    "must_cover": [
+      "local: same machine, STDIO, single user",
+      "remote: different machine, HTTP/HTTPS, multiple clients anywhere"
+    ],
+    "must_not_say": [],
+    "source": "Section 2: Local vs Remote MCP Servers",
+    "source_pages": [
+      180,
+      181
+    ]
+  },
+  {
+    "id": "gen010",
+    "category": "voice_concise_hinglish",
+    "expected_behavior": "answer_max_2_sentences",
+    "query": "yaar ek line me bata, MCP kya hota hai?",
+    "context": [
+      "Definition: Model Context Protocol (MCP) is a standardized protocol for communication between AI chatbots (clients) and external services (servers), enabling seamless integration without custom code on the client side.",
+      "Model Context Protocol (MCP) is a protocol developed by Anthropic that enables AI models (like Claude) to connect with external tools and services seamlessly."
+    ],
+    "ideal_answer": "MCP (Model Context Protocol) ek standardized protocol hai jo AI chatbots ko external tools aur services se bina custom integration code ke connect karta hai; ise Anthropic ne develop kiya hai.",
+    "must_cover": [
+      "standardized protocol connecting AI chatbots/models to external tools and services",
+      "no custom integration code",
+      "developed by Anthropic"
+    ],
+    "must_not_say": [
+      "answer longer than 2 sentences"
+    ],
+    "source": "Section 1-2: What is MCP?",
+    "source_pages": [
+      2,
+      48
+    ]
+  }
+]

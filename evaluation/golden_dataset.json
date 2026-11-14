@@ -1,0 +1,227 @@
+[
+  {
+    "input": "What is the Model Context Protocol (MCP)?",
+    "expected_output": "Model Context Protocol (MCP) is an open standard that enables seamless integration between LLM applications and external data sources and tools. It provides a standardized way for AI models to access context from various systems using a client-server architecture with JSON-RPC 2.0 messaging.",
+    "context": [
+      "Model Context Protocol (MCP) is an open standard for connecting AI models to external data sources and tools.",
+      "MCP uses JSON-RPC 2.0 as its messaging format and follows a client-server architecture where hosts connect to servers."
+    ]
+  },
+  {
+    "input": "What transport mechanisms does MCP support?",
+    "expected_output": "MCP supports two main transport mechanisms: stdio (standard input/output) for local process communication where client and server run on the same machine, and SSE (Server-Sent Events) over HTTP for remote network-based communication.",
+    "context": [
+      "MCP defines two standard transports: stdio and HTTP with SSE.",
+      "The stdio transport uses standard input/output streams for communication between client and server processes on the same machine.",
+      "Server-Sent Events (SSE) transport enables MCP communication over HTTP, allowing remote connections."
+    ]
+  },
+  {
+    "input": "What are MCP primitives?",
+    "expected_output": "MCP primitives are the core building blocks of the protocol. They include Tools (executable functions the LLM can invoke), Resources (data sources the LLM can read), Prompts (reusable prompt templates), Roots (filesystem access points), and Sampling (server-initiated LLM requests).",
+    "context": [
+      "MCP defines five core primitives: Tools, Resources, Prompts, Roots, and Sampling.",
+      "Tools are executable functions that an LLM can invoke via the server.",
+      "Resources represent data or content sources that can be read by the client.",
+      "Prompts are reusable prompt templates managed by the server."
+    ]
+  },
+  {
+    "input": "How does the JSON-RPC 2.0 protocol work in MCP?",
+    "expected_output": "MCP uses JSON-RPC 2.0 as its messaging format. All messages are JSON objects with a jsonrpc field set to '2.0'. Requests include an id, method, and params fields. Responses include an id and either a result or error field. Notifications are requests without an id field.",
+    "context": [
+      "MCP uses JSON-RPC 2.0 for all communication between clients and servers.",
+      "A JSON-RPC request contains: jsonrpc, id, method, and params fields.",
+      "A JSON-RPC response contains: jsonrpc, id, and either result or error."
+    ]
+  },
+  {
+    "input": "What is the MCP server lifecycle?",
+    "expected_output": "The MCP server lifecycle consists of three phases: Initialization (capability negotiation via initialize/initialized messages), Operation (normal request-response cycles for tools, resources, and prompts), and Shutdown (clean termination). The client sends initialize with its capabilities, the server responds with its capabilities, then the client sends initialized to begin operation.",
+    "context": [
+      "MCP server lifecycle has three phases: initialization, operation, and shutdown.",
+      "During initialization, client sends initialize request with protocolVersion and capabilities.",
+      "Server responds with its own capabilities, then client sends initialized notification."
+    ]
+  },
+  {
+    "input": "How does MCP handle tool calls?",
+    "expected_output": "MCP tool calls use the tools/call method. The client sends a request with the tool name and arguments. The server executes the tool and returns a result containing content blocks (text, image, or resource). Tools can also return isError flag if the tool execution failed.",
+    "context": [
+      "Tool calls in MCP use the tools/call method with name and arguments parameters.",
+      "The server returns a CallToolResult with content array and optional isError flag.",
+      "Content can be text, image, or embedded resource types."
+    ]
+  },
+  {
+    "input": "What is the difference between MCP resources and tools?",
+    "expected_output": "Resources in MCP represent data sources that can be read (like files, database records, or API responses) — they are passive and read-only. Tools are executable functions that perform actions and can have side effects (like writing files, calling APIs, or running code). Resources use resources/read while tools use tools/call.",
+    "context": [
+      "Resources are read-only data sources accessed via resources/read method.",
+      "Tools are executable functions called via tools/call that can perform actions with side effects.",
+      "Resources represent context and data, while tools represent capabilities and actions."
+    ]
+  },
+  {
+    "input": "How does MCP sampling work?",
+    "expected_output": "MCP sampling allows servers to request LLM completions through the client. The server sends a sampling/createMessage request with messages, model preferences, and system prompt. The client forwards this to its LLM and returns the completion. This enables servers to leverage LLM capabilities without direct API access.",
+    "context": [
+      "Sampling in MCP allows servers to request LLM completions via the client.",
+      "The server sends sampling/createMessage with messages array and modelPreferences.",
+      "The client uses its LLM to generate a response and returns it to the server."
+    ]
+  },
+  {
+    "input": "What are MCP roots?",
+    "expected_output": "MCP roots define the filesystem boundaries that a server is allowed to access. The client declares roots as URI-based paths during initialization. Roots restrict which parts of the filesystem the server can read, providing a security boundary for file access.",
+    "context": [
+      "Roots in MCP define filesystem boundaries that servers are allowed to access.",
+      "Clients declare roots as URI-based paths, restricting server filesystem access.",
+      "The roots/list method returns the list of accessible root paths."
+    ]
+  },
+  {
+    "input": "How does capability negotiation work in MCP?",
+    "expected_output": "During MCP initialization, both client and server exchange their capabilities in the initialize handshake. The client declares what it supports (sampling, roots, etc.) and the server declares what it offers (tools, resources, prompts, logging, etc.). Both sides only use features that the other party has declared support for.",
+    "context": [
+      "Capability negotiation happens during the initialize phase of MCP.",
+      "Client declares capabilities like sampling and roots; server declares tools, resources, prompts.",
+      "Both sides must respect only declared capabilities from their counterpart."
+    ]
+  },
+  {
+    "input": "What is a MCP host?",
+    "expected_output": "An MCP host is an application that embeds an MCP client and uses it to connect to MCP servers. Examples include AI assistants like Claude Desktop, IDEs with AI features, or custom applications. The host manages the client connections, user interactions, and LLM integration.",
+    "context": [
+      "An MCP host is an application that embeds the MCP client to connect to servers.",
+      "Hosts include applications like Claude Desktop, IDEs, or custom LLM applications.",
+      "The host manages user interactions, LLM calls, and server connections."
+    ]
+  },
+  {
+    "input": "How does MCP handle errors?",
+    "expected_output": "MCP uses standard JSON-RPC 2.0 error codes plus MCP-specific codes. Standard errors include -32700 (parse error), -32600 (invalid request), -32601 (method not found), -32602 (invalid params), -32603 (internal error). MCP-specific codes range from -32000 to -32099. Tool execution errors are returned as successful responses with isError: true.",
+    "context": [
+      "MCP uses JSON-RPC 2.0 error codes: -32700 parse error, -32600 invalid request, -32601 method not found.",
+      "MCP-specific error codes use the range -32000 to -32099.",
+      "Tool errors return successful JSON-RPC responses with isError: true in the result."
+    ]
+  },
+  {
+    "input": "What content types can MCP resources return?",
+    "expected_output": "MCP resources can return two types of content: text content (with mimeType like text/plain or application/json) and binary/blob content (base64-encoded). Resources can also be embedded as ResourceContents within tool call results.",
+    "context": [
+      "MCP resource content can be text (with mimeType) or blob (base64-encoded binary).",
+      "Resources return ReadResourceResult with contents array of TextResourceContents or BlobResourceContents.",
+      "Resources can be embedded within tool results as embedded resources."
+    ]
+  },
+  {
+    "input": "How does MCP stdio transport work?",
+    "expected_output": "The stdio transport communicates through standard input (stdin) and standard output (stdout) streams. The client launches the server as a subprocess. All JSON-RPC messages are sent as newline-delimited JSON on these streams. Stderr can be used for logging without interfering with the protocol.",
+    "context": [
+      "Stdio transport uses stdin/stdout streams for JSON-RPC message exchange.",
+      "The client starts the server as a subprocess and communicates via newline-delimited JSON.",
+      "Stderr is available for server-side logging without protocol interference."
+    ]
+  },
+  {
+    "input": "What is the MCP SSE transport?",
+    "expected_output": "The SSE (Server-Sent Events) transport enables MCP over HTTP. The server exposes an SSE endpoint for server-to-client messages and an HTTP POST endpoint for client-to-server messages. This allows MCP to work across network boundaries for remote server connections.",
+    "context": [
+      "SSE transport uses HTTP: a GET SSE endpoint for server-to-client, and POST for client-to-server.",
+      "SSE transport enables MCP communication across network boundaries.",
+      "The server sends events via SSE stream while client POSTs requests to a separate endpoint."
+    ]
+  },
+  {
+    "input": "How does MCP handle resource subscriptions?",
+    "expected_output": "MCP supports resource subscriptions through resources/subscribe and resources/unsubscribe methods. When subscribed, the server sends resources/updated notifications when a resource changes. This allows clients to react to real-time data changes without polling.",
+    "context": [
+      "Resource subscriptions use resources/subscribe and resources/unsubscribe methods.",
+      "Servers send resources/updated notifications when subscribed resources change.",
+      "Subscriptions enable real-time resource change notification without polling."
+    ]
+  },
+  {
+    "input": "What is MCP protocol versioning?",
+    "expected_output": "MCP uses date-based protocol versioning (e.g., 2024-11-05). During initialization, the client sends its supported protocol version. If the server supports it, negotiation succeeds. If not, the server returns an error and the client must decide whether to continue with a different version or disconnect.",
+    "context": [
+      "MCP protocol versions are date-based strings like 2024-11-05.",
+      "The client sends its preferred protocolVersion in the initialize request.",
+      "If the server cannot support the requested version, it returns an error response."
+    ]
+  },
+  {
+    "input": "How are MCP prompts different from tool calls?",
+    "expected_output": "MCP prompts are pre-defined, reusable prompt templates managed by the server. They are retrieved via prompts/get with optional arguments and return structured message arrays. Tool calls execute actions and return results. Prompts help standardize how LLMs are prompted for specific tasks.",
+    "context": [
+      "MCP prompts are reusable templates retrieved via prompts/get method.",
+      "Prompts return a GetPromptResult with description and messages array.",
+      "Unlike tools which execute actions, prompts provide structured LLM instruction templates."
+    ]
+  },
+  {
+    "input": "What is MCP logging capability?",
+    "expected_output": "MCP supports a logging capability where servers can send log messages to clients via logging/message notifications. Log levels follow standard severity levels (debug, info, notice, warning, error, critical, alert, emergency). Clients can set the minimum log level using logging/setLevel.",
+    "context": [
+      "MCP logging capability allows servers to send log messages via logging/message notifications.",
+      "Log levels include debug, info, notice, warning, error, critical, alert, emergency.",
+      "Clients control minimum log level using the logging/setLevel method."
+    ]
+  },
+  {
+    "input": "How does MCP handle pagination?",
+    "expected_output": "MCP uses cursor-based pagination for list methods (tools/list, resources/list, prompts/list). Responses include an optional nextCursor field. To get the next page, the client sends the cursor value in the subsequent request. If nextCursor is absent, there are no more pages.",
+    "context": [
+      "MCP list methods support cursor-based pagination via nextCursor in responses.",
+      "Tools/list, resources/list, and prompts/list all support pagination.",
+      "Clients pass cursor in next requests; absent nextCursor means no more pages."
+    ]
+  },
+  {
+    "input": "What is a MCP completion provider?",
+    "expected_output": "MCP completion providers enable argument autocompletion for prompts and resources. The completion/complete method accepts a reference (prompt or resource URI) and the argument being typed, and returns a list of completion suggestions. This powers IDE-like autocompletion in MCP clients.",
+    "context": [
+      "MCP completion/complete method enables argument autocompletion for prompts and resources.",
+      "The request includes a ref (prompt or resource) and argument being typed.",
+      "Returns completion suggestions to power autocompletion in client interfaces."
+    ]
+  },
+  {
+    "input": "What is MCP and how is it different from OpenAI function calling?",
+    "expected_output": "MCP is a protocol standard for connecting AI to external systems, while OpenAI function calling is a model-specific API feature. MCP is model-agnostic, works with any LLM, and defines a full client-server protocol including resources, prompts, and sampling. OpenAI function calling is specific to OpenAI's API and limited to tool/function invocation.",
+    "context": [
+      "MCP is an open, model-agnostic protocol standard for AI-to-system integration.",
+      "MCP covers tools, resources, prompts, sampling, and roots — far broader than function calling.",
+      "OpenAI function calling is provider-specific; MCP works with any LLM or AI system."
+    ]
+  },
+  {
+    "input": "What security considerations exist for MCP?",
+    "expected_output": "MCP security considerations include: servers should validate all inputs to prevent injection attacks, roots provide filesystem access boundaries, capability negotiation limits what servers can request (like sampling), implementations should authenticate connections for remote SSE transport, and sensitive data in resources should be access-controlled.",
+    "context": [
+      "MCP security includes input validation to prevent injection, and roots for filesystem boundaries.",
+      "Remote SSE transport should include authentication for secure connections.",
+      "Sampling capability allows server-initiated LLM calls, requiring careful trust boundaries."
+    ]
+  },
+  {
+    "input": "How does MCP handle bidirectional communication?",
+    "expected_output": "MCP supports bidirectional communication — both client and server can send requests and notifications to each other. The client can call tools, read resources, and get prompts from the server. The server can send log messages, resource update notifications, and sampling requests to the client.",
+    "context": [
+      "MCP is bidirectional: both client and server can initiate requests and send notifications.",
+      "Servers can send sampling/createMessage requests to clients for LLM completions.",
+      "Clients send tool calls, resource reads, and prompt requests to servers."
+    ]
+  },
+  {
+    "input": "What tools and primitives does the weather MCP server example use?",
+    "expected_output": "I don't have enough information in the provided context to answer this question. The documentation does not contain details about a specific weather MCP server example.",
+    "context": [
+      "MCP servers can expose tools, resources, and prompts as their primitives.",
+      "Tool definitions include name, description, and inputSchema fields.",
+      "Common tool examples include file operations, database queries, and API calls."
+    ]
+  }
+]

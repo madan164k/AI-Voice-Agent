@@ -1,0 +1,569 @@
+{
+  "compare": {
+    "baseline": {
+      "@3": {
+        "hit": 0.8,
+        "recall": 0.6,
+        "precision": 0.2667,
+        "mrr": 0.75
+      },
+      "@5": {
+        "hit": 0.8,
+        "recall": 0.7,
+        "precision": 0.2,
+        "mrr": 0.75
+      },
+      "@10": {
+        "hit": 0.9,
+        "recall": 0.75,
+        "precision": 0.11,
+        "mrr": 0.7643
+      }
+    },
+    "rerank": {
+      "@3": {
+        "hit": 0.9,
+        "recall": 0.7167,
+        "precision": 0.3333,
+        "mrr": 0.9
+      },
+      "@5": {
+        "hit": 0.9,
+        "recall": 0.75,
+        "precision": 0.22,
+        "mrr": 0.9
+      },
+      "@10": {
+        "hit": 0.9,
+        "recall": 0.8167,
+        "precision": 0.12,
+        "mrr": 0.9
+      }
+    },
+    "delta_rerank_minus_baseline": {
+      "@3": {
+        "hit": 0.1,
+        "recall": 0.1167,
+        "precision": 0.0666,
+        "mrr": 0.15
+      },
+      "@5": {
+        "hit": 0.1,
+        "recall": 0.05,
+        "precision": 0.02,
+        "mrr": 0.15
+      },
+      "@10": {
+        "hit": 0.0,
+        "recall": 0.0667,
+        "precision": 0.01,
+        "mrr": 0.1357
+      }
+    },
+    "mrr_movement": {
+      "improved": [
+        "g006",
+        "g008"
+      ],
+      "worsened": [],
+      "unchanged": [
+        "g001",
+        "g002",
+        "g003",
+        "g004",
+        "g005",
+        "g007",
+        "g009",
+        "g010"
+      ]
+    }
+  },
+  "baseline": {
+    "summary": {
+      "@3": {
+        "hit": 0.8,
+        "recall": 0.6,
+        "precision": 0.2667,
+        "mrr": 0.75
+      },
+      "@5": {
+        "hit": 0.8,
+        "recall": 0.7,
+        "precision": 0.2,
+        "mrr": 0.75
+      },
+      "@10": {
+        "hit": 0.9,
+        "recall": 0.75,
+        "precision": 0.11,
+        "mrr": 0.7643
+      }
+    },
+    "per_query": [
+      {
+        "id": "g001",
+        "query": "What are the three primitives that every MCP server offers?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g002",
+        "query": "Tools aur Resources me kya difference hota hai?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g003",
+        "query": "How does STDIO transport work between the Host and a local MCP server?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g004",
+        "query": "What is the N x M integration problem and how does MCP solve it?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g005",
+        "query": "How does the client shut down a session with a local STDIO server?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g006",
+        "query": "What are the roots, sampling and elicitation capabilities in MCP?",
+        "@3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0
+        },
+        "@5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "precision": 0.1,
+          "mrr": 0.14285714285714285
+        }
+      },
+      {
+        "id": "g007",
+        "query": "What happens in MCP when a request takes longer than the client's timeout?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.4,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g008",
+        "query": "MCP SDK aur FastMCP me kya difference hai?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "precision": 0.3333333333333333,
+          "mrr": 0.5
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "precision": 0.4,
+          "mrr": 0.5
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "precision": 0.2,
+          "mrr": 0.5
+        }
+      },
+      {
+        "id": "g009",
+        "query": "Why can't every MCP server just be offered as a connector?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g010",
+        "query": "How can Claude Desktop free-plan users connect to a remote MCP server?",
+        "@3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0
+        },
+        "@5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0
+        },
+        "@10": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0
+        }
+      }
+    ]
+  },
+  "rerank": {
+    "summary": {
+      "@3": {
+        "hit": 0.9,
+        "recall": 0.7167,
+        "precision": 0.3333,
+        "mrr": 0.9
+      },
+      "@5": {
+        "hit": 0.9,
+        "recall": 0.75,
+        "precision": 0.22,
+        "mrr": 0.9
+      },
+      "@10": {
+        "hit": 0.9,
+        "recall": 0.8167,
+        "precision": 0.12,
+        "mrr": 0.9
+      }
+    },
+    "per_query": [
+      {
+        "id": "g001",
+        "query": "What are the three primitives that every MCP server offers?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g002",
+        "query": "Tools aur Resources me kya difference hota hai?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g003",
+        "query": "How does STDIO transport work between the Host and a local MCP server?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g004",
+        "query": "What is the N x M integration problem and how does MCP solve it?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g005",
+        "query": "How does the client shut down a session with a local STDIO server?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g006",
+        "query": "What are the roots, sampling and elicitation capabilities in MCP?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g007",
+        "query": "What happens in MCP when a request takes longer than the client's timeout?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.4,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g008",
+        "query": "MCP SDK aur FastMCP me kya difference hai?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "precision": 0.4,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g009",
+        "query": "Why can't every MCP server just be offered as a connector?",
+        "@3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      {
+        "id": "g010",
+        "query": "How can Claude Desktop free-plan users connect to a remote MCP server?",
+        "@3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0
+        },
+        "@5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0
+        },
+        "@10": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0
+        }
+      }
+    ]
+  }
+}
